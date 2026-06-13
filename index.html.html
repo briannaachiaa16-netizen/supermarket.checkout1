@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana Ama Project Work</title>
+    <!-- Tailwind CSS for modern layout design matching your files -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for original app system navigation icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom gradient explicitly matching Login/Sign-up screenshots */
+        .app-gradient {
+            background: linear-gradient(180deg, #5ce1e6 0%, #c496ff 100%);
+        }
+        /* Hide scrollbars for slick mobile app experience */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-900 flex justify-center items-center min-h-screen font-sans antialiased selection:bg-teal-500 selection:text-white">
+
+    <!-- Core Interactive Phone Frame Container Wrapper -->
+    <div class="w-[375px] h-[750px] bg-[#f8f9fa] rounded-[45px] shadow-2xl flex flex-col overflow-hidden border-[10px] border-slate-800 relative">
+        
+        <!-- Persistent Top System Bar Simulator Area -->
+        <div id="status-bar" class="px-6 pt-3 pb-2 flex justify-between items-center text-xs font-semibold bg-white text-gray-800 z-50 shrink-0">
+            <span class="bg-[#10b981] text-white px-2 py-0.5 rounded-full text-[10px] font-medium tracking-wide">1:33</span>
+            <div class="flex items-center gap-1.5 text-gray-700">
+                <span class="text-[9px] font-bold">5G</span>
+                <i class="fa-solid fa-signal text-[9px]"></i>
+                <i class="fa-solid fa-wifi text-[9px]"></i>
+                <i class="fa-solid fa-battery-full text-sm"></i>
+            </div>
+        </div>
+
+        <!-- APP CONTAINER FOR ALL ACTIVE VIEW SCREENS -->
+        <div class="flex-1 flex flex-col overflow-y-auto no-scrollbar relative">
+
+            <!-- 4.6.1 LOGIN SCREEN -->
+            <div id="screen-login" class="absolute inset-0 app-gradient flex flex-col items-center px-8 pt-16 z-40">
+                <h1 class="text-white text-xl font-black tracking-widest uppercase mb-12 mt-4">LOGIN</h1>
+                <div class="w-full space-y-4">
+                    <input type="text" placeholder="Phone number" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <input type="password" placeholder="Password" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <button onclick="navigateTo('scanner')" class="w-full bg-black text-white text-xs font-bold py-3 rounded-md tracking-wider shadow-md hover:bg-zinc-900 transition-all">Sign In</button>
+                </div>
+                <button onclick="navigateTo('signup')" class="text-white/90 text-[11px] font-medium mt-6 hover:underline">Not registered? Sign Up</button>
+            </div>
+
+            <!-- 4.6.2 SIGN-UP SCREEN -->
+            <div id="screen-signup" class="absolute inset-0 app-gradient flex flex-col items-center px-8 pt-12 z-30 hidden">
+                <h1 class="text-white text-xl font-black tracking-widest uppercase mb-10">SIGN-UP</h1>
+                <div class="w-full space-y-3.5">
+                    <input type="text" placeholder="First Name" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <input type="text" placeholder="Last Name" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <input type="text" placeholder="Phone number" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <input type="email" placeholder="Email" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <input type="password" placeholder="Password" class="w-full bg-white/90 text-xs px-4 py-3 rounded-md text-gray-700 placeholder-gray-400 outline-none shadow-sm font-medium">
+                    <button onclick="navigateTo('login')" class="w-full bg-black text-white text-xs font-bold py-3 rounded-md tracking-wider shadow-md mt-2 hover:bg-zinc-900 transition-all">Create Account</button>
+                </div>
+            </div>
+
+            <!-- 4.6.4 BARCODE SCANNER SCREEN -->
+            <div id="screen-scanner" class="absolute inset-0 bg-black flex flex-col justify-center items-center z-20 hidden">
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-widest absolute top-6 left-5">4.6.4 Barcode-Scanner Page</p>
+                <!-- Central trigger simulating simulated scanning tracking -->
+                <button onclick="navigateTo('description')" class="text-[#2563eb] font-semibold text-xs tracking-wide hover:text-blue-400 transition-colors animate-pulse">
+                    Tap to Scan Again
+                </button>
+            </div>
+
+            <!-- 4.6.5 PRODUCT DESCRIPTION SCREEN -->
+            <div id="screen-description" class="absolute inset-0 bg-[#f3f4f6] flex flex-col px-5 pt-6 z-10 hidden">
+                <div class="flex justify-between items-center mb-10 mt-2">
+                    <button class="bg-white p-2 rounded-md shadow-sm text-gray-700"><i class="fa-solid fa-camera text-xs"></i></button>
+                    <button onclick="navigateTo('cart')" class="text-gray-900 text-lg relative"><i class="fa-solid fa-cart-shopping"></i></button>
+                </div>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">4.6.5 Product Description Page</p>
+                
+                <!-- Explicit Product UI layout container frame card -->
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 max-w-[240px] mx-auto text-left mt-16 mb-6">
+                    <h3 class="text-xs font-black text-gray-900 uppercase tracking-wide">Product 5</h3>
+                    <p class="text-[11px] text-gray-400 font-medium mt-0.5 mb-2">Dummy Product 5</p>
+                    <p class="text-xs font-bold text-gray-800">Price: 12.99</p>
+                </div>
+                <div class="max-w-[240px] mx-auto w-full">
+                    <button onclick="addProductToCartAndGo()" class="w-full bg-[#2b2b2b] text-white text-[10px] font-bold py-2.5 rounded-md uppercase tracking-wider shadow-sm hover:bg-black transition-all">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- 4.6.6 CART SCREEN -->
+            <div id="screen-cart" class="absolute inset-0 bg-white flex flex-col px-5 pt-6 z-10 hidden">
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-6">Figure 14 Cart screen</p>
+                
+                <!-- Container housing product modifications layout with exact document button colors -->
+                <div id="cart-item-container" class="space-y-4 flex-1">
+                    <!-- Loaded programmatically below to handle exact calculations dynamically -->
+                </div>
+
+                <!-- Footer Summary Actions Block Context Box -->
+                <div class="border-t border-gray-100 pt-4 pb-6 space-y-3 bg-white mt-auto">
+                    <div class="bg-gray-50 text-center py-2 rounded-md border border-gray-200">
+                        <span class="text-[11px] font-bold text-gray-700">Total Price: $<span id="cart-total-val">0.00</span></span>
+                    </div>
+                    <button onclick="navigateTo('payment')" class="w-full bg-[#f59e0b] text-white text-xs font-bold py-2 rounded-md shadow-sm hover:bg-amber-600 transition-all uppercase tracking-wide">Checkout</button>
+                </div>
+            </div>
+
+            <!-- 4.6.7 PAYMENT SCREEN -->
+            <div id="screen-payment" class="absolute inset-0 bg-[#f3f4f6] flex flex-col px-5 pt-6 z-10 hidden">
+                <div class="flex items-center mb-6">
+                    <button onclick="navigateTo('cart')" class="text-gray-800 text-xs"><i class="fa-solid fa-chevron-left"></i></button>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-4">4.6.7 Payment-Screen</p>
+                </div>
+
+                <!-- Input Mobile Money Field Block -->
+                <div class="mt-8 mb-8">
+                    <input type="text" placeholder="Phone Number" class="w-full bg-white border border-gray-200 rounded-md py-2.5 px-4 text-xs text-gray-800 shadow-sm outline-none placeholder-gray-300 font-medium">
+                </div>
+
+                <!-- Telecom Providers Stack Selector Layout Container -->
+                <div class="flex flex-col items-center justify-center space-y-4 my-auto">
+                    <button onclick="selectProvider('MTN')" id="prov-MTN" class="text-xs font-bold text-gray-400 tracking-widest hover:text-gray-900 transition-colors uppercase">MTN</button>
+                    <button onclick="selectProvider('TIGO')" id="prov-TIGO" class="text-xs font-bold text-gray-400 tracking-widest hover:text-gray-900 transition-colors uppercase">TIGO</button>
+                    <button onclick="selectProvider('VODAFONE')" id="prov-VODAFONE" class="text-xs font-bold text-gray-400 tracking-widest hover:text-gray-900 transition-colors uppercase">VODAFONE</button>
+                </div>
+
+                <!-- Fixed Action Checkout Processing Execution Button -->
+                <button onclick="navigateTo('receipt')" class="w-full bg-black text-white text-xs font-bold py-2.5 rounded-md mt-auto mb-6 tracking-widest uppercase shadow-md hover:bg-zinc-900 transition-all">Pay</button>
+            </div>
+
+            <!-- 4.6.8 RECEIPT & 4.6.9 PROFILE COMBINED HOME SCREEN VIEW -->
+            <div id="screen-receipt" class="absolute inset-0 bg-white flex flex-col z-10 hidden">
+                
+                <!-- Inner Layout Wrapper Switching Sections dynamically -->
+                <div id="sub-receipt-section" class="flex-1 flex flex-col px-5 pt-4 overflow-y-auto no-scrollbar">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">4.6.8 Receipt-Screen</p>
+                    <div class="bg-white rounded border border-gray-200 overflow-hidden shadow-sm flex flex-col mb-4">
+                        <div class="bg-[#222] text-white text-center py-2 text-[11px] font-bold tracking-wider uppercase">Receipt</div>
+                        <div class="grid grid-cols-4 text-[10px] font-bold text-gray-800 border-b py-2 px-2 bg-gray-50">
+                            <div>Item</div><div class="text-center">Quantity</div><div class="text-right">Price</div><div class="text-right">Total</div>
+                        </div>
+                        <div id="receipt-table-content" class="text-[10px] text-gray-600 divide-y divide-gray-100 px-2 flex-1">
+                            <!-- Injected by computational state controller logic loop -->
+                        </div>
+                        <div class="border-t border-gray-200 py-3 px-2 bg-white flex justify-between items-center font-bold text-[11px] text-gray-900">
+                            <span>Overall Total:</span>
+                            <span id="receipt-final-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4.6.9 PROFILE SECTION HOUSING PROFILE SPEC DATA -->
+                <div id="sub-profile-section" class="flex-1 flex flex-col px-5 pt-4 hidden">
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-4">4.6.9 Profile-Screen</p>
+                    <div class="flex justify-center items-end relative mb-6 mt-2">
+                        <div class="w-20 h-20 rounded-full overflow-hidden border border-gray-200 shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Avatar" class="w-full h-full object-cover">
+                        </div>
+                        <button class="absolute bottom-0 translate-x-8 bg-blue-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-[9px] shadow shadow-blue-500/50"><i class="fa-solid fa-pencil"></i></button>
+                    </div>
+                    <hr class="border-gray-100 mb-4">
+                    <div class="space-y-3.5 text-left px-2">
+                        <div><span class="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">Name:</span><p class="text-xs font-semibold text-gray-800">Salifu Yakubu</p></div>
+                        <div><span class="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">Email:</span><p class="text-xs font-semibold text-gray-800">Salifu@example.com</p></div>
+                        <div><span class="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">Phone:</span><p class="text-xs font-semibold text-gray-800">555-555-5555</p></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- STICKY MAIN BOTTOM NAVIGATION BAR DOCK FRAMEWORK -->
+        <div id="app-navigation" class="bg-[#1a1a1a] text-gray-500 flex justify-around items-center py-3 text-lg shrink-0 z-50">
+            <button onclick="triggerHomeTab('receipt')" id="nav-home" class="hover:text-white transition-colors text-white"><i class="fa-solid fa-house"></i></button>
+            <button onclick="navigateTo('scanner')" id="nav-qr" class="hover:text-white transition-colors"><i class="fa-solid fa-qrcode"></i></button>
+            <button onclick="navigateTo('cart')" id="nav-cart" class="hover:text-white transition-colors relative">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="badge-count" class="absolute -top-1.5 -right-1.5 bg-[#10b981] text-white text-[8px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">0</span>
+            </button>
+            <button onclick="triggerHomeTab('profile')" id="nav-user" class="hover:text-white transition-colors"><i class="fa-solid fa-user"></i></button>
+        </div>
+
+    </div>
+
+    <!-- MAIN COMPUTATIONAL LOGIC ENGINE -->
+    <script>
+        // Centralized Application State Management
+        let databaseCart = [
+            { id: 7, name: "Product 7", qty: 4, price: 17.99 },
+            { id: 5, name: "Product 5", qty: 1, price: 12.99 } // Default set matching images
+        ];
+
+        // Screen routing array definitions
+        const interfaceScreens = ['login', 'signup', 'scanner', 'description', 'cart', 'payment', 'receipt'];
+
+        function navigateTo(screenId) {
+            interfaceScreens.forEach(scr => {
+                const target = document.getElementById(`screen-${scr}`);
+                if (scr === screenId) {
+                    target.classList.remove('hidden');
+                } else {
+                    target.classList.add('hidden');
+                }
+            });
+            // Auto sync data structures if navigating inside cart view loops
+            if (screenId === 'cart' || screenId === 'receipt') calculateTotalsAndRender();
+        }
+
+        function triggerHomeTab(subSection) {
+            navigateTo('receipt'); // Base container
+            const recSec = document.getElementById('sub-receipt-section');
+            const profSec = document.getElementById('sub-profile-section');
+            const homeBtn = document.getElementById('nav-home');
+            const userBtn = document.getElementById('nav-user');
+
+            if (subSection === 'receipt') {
+                recSec.classList.remove('hidden');
+                profSec.classList.add('hidden');
+                homeBtn.classList.add('text-white');
+                userBtn.classList.remove('text-white');
+            } else {
+                profSec.classList.remove('hidden');
+                recSec.classList.add('hidden');
+                userBtn.classList.add('text-white');
+                homeBtn.classList.remove('text-white');
+            }
+        }
+
+        function addProductToCartAndGo() {
+            // Checks if item exists, increments count, otherwise pushes new object
+            const existingItem = databaseCart.find(i => i.id === 5);
+            if (existingItem) {
+                existingItem.qty++;
+            } else {
+                databaseCart.push({ id: 5, name: "Product 5", qty: 1, price: 12.99 });
+            }
+            navigateTo('cart');
+        }
+
+        function alterQty(id, direction) {
+            databaseCart = databaseCart.map(item => {
+                if (item.id === id) {
+                    const evaluatedQty = item.qty + direction;
+                    return evaluatedQty > 0 ? { ...item, qty: evaluatedQty } : null;
+                }
+                return item;
+            }).filter(Boolean);
+            calculateTotalsAndRender();
+        }
+
+        function selectProvider(providerCode) {
+            ['MTN', 'TIGO', 'VODAFONE'].forEach(p => {
+                const element = document.getElementById(`prov-${p}`);
+                if (p === providerCode) {
+                    element.className = "text-xs font-black text-black tracking-widest uppercase border-b-2 border-black pb-0.5";
+                } else {
+                    element.className = "text-xs font-bold text-gray-400 tracking-widest hover:text-gray-900 transition-colors uppercase";
+                }
+            });
+        }
+
+        function calculateTotalsAndRender() {
+            const cartWrapper = document.getElementById('cart-item-container');
+            const receiptWrapper = document.getElementById('receipt-table-content');
+            const cartTotalText = document.getElementById('cart-total-val');
+            const receiptTotalText = document.getElementById('receipt-final-total');
+            const navigationBadge = document.getElementById('badge-count');
+
+            cartWrapper.innerHTML = '';
+            receiptWrapper.innerHTML = '';
+
+            let grandSum = 0;
+            let unitBadgeCounter = 0;
+
+            databaseCart.forEach(product => {
+                const currentLineSum = product.qty * product.price;
+                grandSum += currentLineSum;
+                unitBadgeCounter += product.qty;
+
+                // Render functional layout mimicking Figure 14 Cart Screen layout parameters precisely
+                const cartCard = document.createElement('div');
+                cartCard.className = "bg-white border border-gray-200 rounded-md p-3 flex justify-between items-center shadow-sm max-w-[320px] mx-auto w-full";
+                cartCard.innerHTML = `
+                    <span class="text-[11px] font-black text-gray-900 uppercase">${product.name}</span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="alterQty(${product.id}, -1)" class="bg-[#f59e0b] text-white font-bold text-xs px-2.5 py-1 rounded shadow-sm hover:bg-amber-600">-</button>
+                        <span class="bg-[#10b981] text-white font-bold text-xs px-3 py-1 rounded shadow-sm min-w-[24px] text-center">${product.qty}</span>
+                        <button onclick="alterQty(${product.id}, 1)" class="bg-[#ef4444] text-white font-bold text-xs px-2.5 py-1 rounded shadow-sm hover:bg-red-600">+</button>
+                    </div>
+                `;
+                cartWrapper.appendChild(cartCard);
+
+                // Render table elements matching Figure 16 Receipt Screen specifications
+                const receiptLine = document.createElement('div');
+                receiptLine.className = "grid grid-cols-4 py-2.5 items-center font-medium border-b border-gray-50";
+                receiptLine.innerHTML = `
+                    <div class="text-gray-900 font-bold">${product.name}</div>
+                    <div class="text-center font-bold text-gray-800">${product.qty}</div>
+                    <div class="text-right text-gray-400">$${product.price.toFixed(2)}</div>
+                    <div class="text-right font-black text-gray-900">$${currentLineSum.toFixed(2)}</div>
+                `;
+                receiptWrapper.appendChild(receiptLine);
+            });
+
+            // Sync dynamic numeric string configurations
+            cartTotalText.innerText = grandSum.toFixed(2);
+            receiptTotalText.innerText = `$${grandSum.toFixed(2)}`;
+            navigationBadge.innerText = unitBadgeCounter;
+        }
+
+        // Initialize state engine on view startup configurations
+        document.addEventListener("DOMContentLoaded", () => {
+            calculateTotalsAndRender();
+            // Default active network selector
+            selectProvider('MTN');
+        });
+    </script>
+</body>
+</html>
